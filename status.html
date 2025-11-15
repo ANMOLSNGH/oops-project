@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ride Status</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">RideHail</a>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="booking.html" class="nav-link">Book</a>
+      <a href="drivers.html" class="nav-link">Drivers</a>
+      <a href="status.html" class="nav-link active">Status</a>
+      <a href="history.html" class="nav-link">History</a>
+    </nav>
+    <div class="header-actions" id="headerActions"></div>
+  </div>
+</header>
+
+<main>
+<section class="container" style="margin-top:24px;">
+  <div class="card" style="padding:22px; border-radius:14px;">
+    <h2>Your Ride Status</h2>
+    <p id="noRideMsg" class="muted"></p>
+
+    <div id="statusContent" style="display:none;">
+      <div class="status-tracker">
+        <div class="step" id="stepRequested">
+          <span class="dot"></span>
+          <p>Requested</p>
+        </div>
+        <div class="line"></div>
+        <div class="step" id="stepArriving">
+          <span class="dot"></span>
+          <p>Driver Arriving</p>
+        </div>
+        <div class="line"></div>
+        <div class="step" id="stepOngoing">
+          <span class="dot"></span>
+          <p>Ride in Progress</p>
+        </div>
+      </div>
+
+      <div id="liveEta" class="eta-box">Driver arriving in <span id="etaCount"></span> min</div>
+
+      <div class="driver-card">
+        <img id="driverImg" src="https://cdn-icons-png.flaticon.com/512/320/320319.png" alt="driver">
+        <div>
+          <h3 id="drvName"></h3>
+          <p class="muted">⭐ <span id="drvRating"></span> • Vehicle: <span id="drvCar">Sedan</span></p>
+          <p>Location: <b id="drvLoc"></b></p>
+        </div>
+      </div>
+
+      <div class="ride-info">
+        <p><b>Pickup:</b> <span id="pickup"></span></p>
+        <p><b>Drop:</b> <span id="drop"></span></p>
+        <p><b>Fare:</b> ₹<span id="fare"></span></p>
+        <p><b>Ride Type:</b> <span id="type"></span></p>
+      </div>
+
+      <div style="display:flex; gap:12px; margin-top:18px;">
+        <button class="btn" onclick="cancelRide()">Cancel Ride</button>
+        <button id="completeBtn" class="btn primary" onclick="completeRide()">Mark Completed</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="script.js"></script>
+<script> document.addEventListener("DOMContentLoaded", loadStatusPage); </script>
+</body>
+</html>

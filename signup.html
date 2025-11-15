@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">RideHail</a>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="booking.html" class="nav-link">Book</a>
+      <a href="drivers.html" class="nav-link">Drivers</a>
+      <a href="history.html" class="nav-link">History</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="container" style="max-width:420px; margin-top:30px;">
+  <div class="card" style="padding:22px; border-radius:14px;">
+    <h2>Create Account</h2>
+    <p class="muted">Sign up to save your rides and view history.</p>
+
+    <label>Name</label>
+    <input type="text" id="suName" placeholder="Full name">
+
+    <label>Email</label>
+    <input type="email" id="suEmail" placeholder="you@example.com">
+
+    <label>Password</label>
+    <input type="password" id="suPass" placeholder="Create password">
+
+    <p id="suMsg" class="small muted"></p>
+
+    <button class="btn primary" style="width:100%;" onclick="signupUser()">Create Account</button>
+
+    <p style="margin-top:10px;">Already have an account?
+      <a href="login.html">Login</a>
+    </p>
+  </div>
+</section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

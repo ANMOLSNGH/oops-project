@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ride Hail — Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">RideHail</a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="booking.html" class="nav-link">Book</a>
+        <a href="drivers.html" class="nav-link">Drivers</a>
+        <a href="status.html" class="nav-link">Status</a>
+        <a href="invoice.html" class="nav-link">Invoice</a>
+        <a href="history.html" class="nav-link">History</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions" id="headerActions">
+        <!-- Filled by JS: Login / Username / Logout -->
+        <button id="loginBtn" class="btn small">Login</button>
+        <a href="booking.html" class="btn primary small">Book a Ride</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Fast. Safe. Affordable rides — just a tap away.</h1>
+          <p>Nearest driver, dynamic fares, live status and digital invoice. Built with HTML, CSS & JS (OOP).</p>
+          <div class="hero-ctas">
+            <a href="booking.html" class="btn large primary">Book a Ride</a>
+            <a href="drivers.html" class="btn large">See Drivers</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="card-title">Quick Book</div>
+          <form id="quickBookForm" class="quick-book" onsubmit="event.preventDefault(); quickBook();">
+            <label>Rider name
+              <input id="qbName" type="text" placeholder="Your name" />
+            </label>
+            <label>Pickup (1-50)
+              <input id="qbPickup" type="number" min="1" max="50" placeholder="12" />
+            </label>
+            <label>Drop (1-50)
+              <input id="qbDrop" type="number" min="1" max="50" placeholder="28" />
+            </label>
+            <div class="flex-row">
+              <button type="button" class="btn primary" onclick="quickBook()">Request</button>
+              <button type="reset" class="btn">Clear</button>
+            </div>
+            <p id="qbMsg" class="small muted" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="features container">
+      <h2>Features</h2>
+      <div class="grid-3">
+        <div class="feature">
+          <h3>Nearest Driver</h3>
+          <p>Smart driver selection chooses the closest available driver.</p>
+        </div>
+        <div class="feature">
+          <h3>Dynamic Fare</h3>
+          <p>Fare model includes base fare, distance and surge pricing during high demand.</p>
+        </div>
+        <div class="feature">
+          <h3>Live Status & Invoice</h3>
+          <p>Check driver ETA, ride status and download a clean invoice after the ride.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="how container">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>Enter pickup & drop → request a ride.</li>
+        <li>System picks nearest driver and estimates fare & ETA.</li>
+        <li>Track status and view invoice when ride completes.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-left">
+        &copy; <span id="year"></span> RideHail — made with ♥
+      </div>
+      <div class="footer-right">
+        <a href="about.html">About</a> · <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

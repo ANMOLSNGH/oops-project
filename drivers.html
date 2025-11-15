@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Drivers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">RideHail</a>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="booking.html" class="nav-link">Book</a>
+      <a href="drivers.html" class="nav-link active">Drivers</a>
+      <a href="status.html" class="nav-link">Status</a>
+      <a href="history.html" class="nav-link">History</a>
+    </nav>
+
+    <div class="header-actions" id="headerActions"></div>
+  </div>
+</header>
+
+<main>
+<section class="container" style="margin-top:24px;">
+  <h2>Available Drivers</h2>
+
+  <div class="driver-filters">
+    <input type="text" id="driverSearch" placeholder="Search driver name..." onkeyup="renderDrivers()">
+    <select id="statusFilter" onchange="renderDrivers()">
+      <option value="all">All Status</option>
+      <option value="online">Online</option>
+      <option value="offline">Offline</option>
+    </select>
+    <select id="availabilityFilter" onchange="renderDrivers()">
+      <option value="all">Availability</option>
+      <option value="free">Free</option>
+      <option value="busy">Busy</option>
+    </select>
+    <select id="sortFilter" onchange="renderDrivers()">
+      <option value="name">Sort: Name</option>
+      <option value="rating">Sort: Rating</option>
+      <option value="location">Sort: Location</option>
+    </select>
+  </div>
+
+  <div id="driversGrid" class="drivers-grid"></div>
+
+</section>
+</main>
+
+<script src="script.js"></script>
+<script> document.addEventListener("DOMContentLoaded", renderDrivers); </script>
+</body>
+</html>

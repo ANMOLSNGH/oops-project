@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">RideHail</a>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="booking.html" class="nav-link">Book</a>
+      <a href="drivers.html" class="nav-link">Drivers</a>
+      <a href="history.html" class="nav-link">History</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="container" style="max-width:420px; margin-top:30px;">
+  <div class="card" style="padding:22px; border-radius:14px;">
+    <h2>Login</h2>
+    <p class="muted">Access your RideHail account.</p>
+
+    <label>Email</label>
+    <input type="email" id="logEmail" placeholder="example@gmail.com">
+
+    <label>Password</label>
+    <input type="password" id="logPass" placeholder="Your Password">
+
+    <p id="logMsg" class="small muted"></p>
+
+    <button class="btn primary" style="width:100%;" onclick="loginUser()">Login</button>
+
+    <p style="margin-top:10px;">Don't have an account?
+      <a href="signup.html">Create one</a>
+    </p>
+  </div>
+</section>
+</main>
+
+<script src="script.js"></script>
+<script> document.addEventListener("DOMContentLoaded", checkAlreadyLoggedIn); </script>
+</body>
+</html>

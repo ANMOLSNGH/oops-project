@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ride Invoice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">RideHail</a>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="booking.html" class="nav-link">Book</a>
+      <a href="drivers.html" class="nav-link">Drivers</a>
+      <a href="status.html" class="nav-link">Status</a>
+      <a href="invoice.html" class="nav-link active">Invoice</a>
+      <a href="history.html" class="nav-link">History</a>
+    </nav>
+    <div class="header-actions" id="headerActions"></div>
+  </div>
+</header>
+
+<main>
+<section class="container" style="margin-top:24px;">
+  <div id="noInvoice" class="muted"></div>
+
+  <div id="invoiceCard" class="invoice-card" style="display:none;">
+    <h2 style="margin-bottom:6px;">Ride Invoice</h2>
+    <p class="muted" id="invDate"></p>
+    <hr>
+
+    <div class="inv-section">
+      <h3>Rider</h3>
+      <p><b>Name:</b> <span id="invRider"></span></p>
+    </div>
+
+    <div class="inv-section">
+      <h3>Trip Details</h3>
+      <p><b>Pickup:</b> <span id="invPickup"></span></p>
+      <p><b>Drop:</b> <span id="invDrop"></span></p>
+      <p><b>Distance:</b> <span id="invDistance"></span> km</p>
+      <p><b>Ride Type:</b> <span id="invType"></span></p>
+    </div>
+
+    <div class="inv-section">
+      <h3>Driver</h3>
+      <p><b>Name:</b> <span id="invDriverName"></span></p>
+      <p><b>Rating:</b> ⭐ <span id="invDriverRating"></span></p>
+    </div>
+
+    <div class="inv-section">
+      <h3>Fare Breakdown</h3>
+      <p>Base Fare: ₹<span id="baseFare"></span></p>
+      <p>Distance Fare: ₹<span id="distFare"></span></p>
+      <p>Surge: <span id="surgeFactor"></span>x</p>
+      <hr>
+      <h2>Total Fare: ₹<span id="invTotal"></span></h2>
+    </div>
+
+    <div class="inv-section">
+      <h3>Payment</h3>
+      <p><b>Method:</b> <span id="invPayment"></span></p>
+    </div>
+
+    <div style="display:flex; gap:12px; margin-top:20px;">
+      <button class="btn" onclick="window.print()">Download PDF</button>
+      <a href="index.html" class="btn primary">Back to Home</a>
+    </div>
+  </div>
+
+</section>
+</main>
+
+<script src="script.js"></script>
+<script> document.addEventListener("DOMContentLoaded", loadInvoice); </script>
+</body>
+</html>

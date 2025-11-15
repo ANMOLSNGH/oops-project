@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ride Hail — Book a Ride</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">RideHail</a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="booking.html" class="nav-link active">Book</a>
+        <a href="drivers.html" class="nav-link">Drivers</a>
+        <a href="status.html" class="nav-link">Status</a>
+        <a href="invoice.html" class="nav-link">Invoice</a>
+        <a href="history.html" class="nav-link">History</a>
+      </nav>
+      <div class="header-actions" id="headerActions"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container" style="margin-top:24px;">
+      <div style="display:grid; grid-template-columns: 1fr 380px; gap:24px; align-items:start;">
+        <div>
+          <div class="card" style="padding:18px; border-radius:12px;">
+            <h2>Book a Ride</h2>
+            <form id="bookingForm" onsubmit="event.preventDefault(); confirmBooking();">
+              <label>Rider Name
+                <input id="bkName" type="text" placeholder="Your full name" />
+              </label>
+
+              <div style="display:flex; gap:12px;">
+                <label style="flex:1">Pickup (1-50)
+                  <input id="bkPickup" type="number" min="1" max="50" placeholder="12" />
+                </label>
+                <label style="flex:1">Drop (1-50)
+                  <input id="bkDrop" type="number" min="1" max="50" placeholder="28" />
+                </label>
+              </div>
+
+              <label>Ride Type
+                <select id="bkType">
+                  <option value="economy">Economy — low fare</option>
+                  <option value="premium">Premium — comfy & faster</option>
+                  <option value="xl">XL — larger vehicle</option>
+                </select>
+              </label>
+
+              <label>Payment Method
+                <select id="bkPayment">
+                  <option value="cash">Cash</option>
+                  <option value="card">Card</option>
+                  <option value="upi">UPI</option>
+                </select>
+              </label>
+
+              <div style="display:flex; gap:12px; align-items:center;">
+                <button type="button" class="btn primary" onclick="estimateFare()">Estimate Fare</button>
+                <button type="button" class="btn" onclick="clearEstimate()">Clear</button>
+                <button id="confirmBtn" type="submit" class="btn primary" style="margin-left:auto;">Confirm Ride</button>
+              </div>
+
+              <p id="bkMsg" class="small muted" aria-live="polite" style="margin-top:12px;"></p>
+            </form>
+          </div>
+
+          <div style="margin-top:14px;">
+            <div class="card" style="padding:14px; border-radius:12px;">
+              <h3>Booking Tips</h3>
+              <ul>
+                <li>Use Pickup and Drop numbers as simulated coordinates (1–50).</li>
+                <li>Surge pricing may apply during high demand.</li>
+                <li>Estimated fare updates before confirmation.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="hero-card" style="width:100%; box-shadow:none;">
+            <div class="card-title">Fare Estimate</div>
+            <div id="fareBox" style="padding-top:8px;">
+              <p class="small muted">Enter pickup & drop, then click <b>Estimate Fare</b>.</p>
+            </div>
+          </div>
+
+          <div class="hero-card" style="margin-top:14px;">
+            <div class="card-title">Nearest Drivers</div>
+            <div id="driversList" style="margin-top:8px;">
+              <!-- Filled by JS -->
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
